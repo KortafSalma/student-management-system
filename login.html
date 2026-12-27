@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connexion au centre de gestion Studia.">
+    <title>Connexion — Studia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <main class="login-shell">
+        <section class="login-story">
+            <a class="brand login-brand" href="login.html">
+                <span class="brand-mark"><i class="fas fa-graduation-cap"></i></span>
+                <span><strong>STUDIA</strong><small>Centre de gestion</small></span>
+            </a>
+            <div class="story-copy">
+                <span class="eyebrow">EMSI · 3IIR</span>
+                <h1>Chaque donnée.<br><em>Une décision claire.</em></h1>
+                <p>Un espace pensé pour piloter les étudiants, les équipes pédagogiques et les résultats.</p>
+            </div>
+            <div class="story-index" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-card">
+                <span class="eyebrow">Accès sécurisé</span>
+                <h2>Bonjour.</h2>
+                <p>Connectez-vous pour ouvrir votre espace de gestion.</p>
+                <form id="login-form" novalidate>
+                    <div class="form-field">
+                        <label for="login-email">Adresse email</label>
+                        <div class="input-with-icon"><i class="fas fa-envelope"></i><input type="email" id="login-email" autocomplete="username" required placeholder="nom@ecole.fr"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="login-password">Mot de passe</label>
+                        <div class="input-with-icon"><i class="fas fa-lock"></i><input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••"></div>
+                    </div>
+                    <div id="error-message" class="error-message" role="alert" hidden></div>
+                    <button type="submit" class="btn-login">Entrer dans Studia <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <div class="demo-accounts">
+                    <span>Accès démo</span>
+                    <button type="button" data-demo-email="admin@app.com" data-demo-password="admin123"><b>Admin</b> admin@app.com · admin123</button>
+                    <button type="button" data-demo-email="user@app.com" data-demo-password="user123"><b>User</b> user@app.com · user123</button>
+                </div>
+            </div>
+            <footer>Studia / Gestion académique / 2026</footer>
+        </section>
+    </main>
+    <script src="js/auth.js"></script>
+    <script>
+        initialiserAuth();
+        document.querySelectorAll("[data-demo-email]").forEach((button) => {
+            button.addEventListener("click", () => {
+                document.getElementById("login-email").value = button.dataset.demoEmail;
+                document.getElementById("login-password").value = button.dataset.demoPassword;
+                document.getElementById("login-email").focus();
+            });
+        });
+    </script>
+</body>
+</html>

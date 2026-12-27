@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Système de gestion des étudiants, enseignants, classes, matières et notes.">
+    <title>Studia — Centre de gestion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#" data-section="dashboard" aria-label="Studia, accueil">
+                <span class="brand-mark"><i class="fas fa-graduation-cap"></i></span>
+                <span><strong>STUDIA</strong><small>Centre de gestion</small></span>
+            </a>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <span class="nav-label">Navigation</span>
+                <a href="#" data-section="dashboard" aria-current="page"><i class="fas fa-grid-2"></i><span>Tableau de bord</span><b>01</b></a>
+                <a href="#" data-section="students"><i class="fas fa-user-graduate"></i><span>Étudiants</span><b>02</b></a>
+                <a href="#" data-section="teachers"><i class="fas fa-chalkboard-user"></i><span>Enseignants</span><b>03</b></a>
+                <a href="#" data-section="classes"><i class="fas fa-school"></i><span>Classes</span><b>04</b></a>
+                <a href="#" data-section="subjects"><i class="fas fa-book-open"></i><span>Matières</span><b>05</b></a>
+                <a href="#" data-section="grades"><i class="fas fa-chart-simple"></i><span>Notes</span><b>06</b></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button type="button" id="reset-data" class="reset-link"><i class="fas fa-arrow-rotate-left"></i> Réinitialiser les données</button>
+                <p>EMSI · 3IIR<br>Édition 2026</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb"><span>Studia</span><i class="fas fa-chevron-right"></i><strong id="current-page">Tableau de bord</strong></div>
+                <div class="user-actions">
+                    <div class="user-avatar" aria-hidden="true">A</div>
+                    <div><span>Compte connecté</span><strong id="user-name">Administrateur</strong></div>
+                    <button type="button" id="logout-btn" class="icon-btn" aria-label="Se déconnecter"><i class="fas fa-arrow-right-from-bracket"></i></button>
+                </div>
+            </header>
+
+            <div class="page-frame">
+                <section class="dashboard-section" id="dashboard-section">
+                    <div class="dashboard-heading">
+                        <div><span class="eyebrow">Centre de pilotage</span><h1>Vue générale</h1><p>Suivez votre établissement en temps réel.</p></div>
+                        <div class="date-stamp"><span>SESSION</span><strong id="today-date">2026</strong></div>
+                    </div>
+                    <div class="kpi-cards"></div>
+                    <div class="charts-area"></div>
+                </section>
+                <section class="section" id="students-section" hidden></section>
+                <section class="section" id="teachers-section" hidden></section>
+                <section class="section" id="classes-section" hidden></section>
+                <section class="section" id="subjects-section" hidden></section>
+                <section class="section" id="grades-section" hidden></section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="entity-modal" hidden>
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div><span class="eyebrow">Fiche système</span><h2 id="modal-title">Ajouter</h2></div>
+                <button type="button" class="icon-btn" id="modal-close" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+            </div>
+            <form id="modal-form">
+                <div class="form-grid"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modal-cancel">Annuler</button>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="confirm-dialog" id="confirm-dialog" hidden>
+        <div class="confirm-backdrop" id="confirm-backdrop"></div>
+        <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+            <span class="eyebrow">Confirmation</span>
+            <h2 id="confirm-title">Confirmer l’action ?</h2>
+            <p id="confirm-message"></p>
+            <div class="confirm-actions">
+                <button type="button" class="btn-secondary" id="confirm-cancel">Annuler</button>
+                <button type="button" class="btn-danger" id="confirm-accept">Confirmer</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/auth.js"></script>
+    <script>initialiserAuth()</script>
+    <script src="js/app.js"></script>
+    <script>
+        initNavigation();
+        document.getElementById("modal-cancel").addEventListener("click", closeModal);
+        document.getElementById("today-date").textContent = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date());
+    </script>
+</body>
+</html>
